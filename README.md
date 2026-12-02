@@ -1,6 +1,6 @@
 Aliza Javed – Portfolio Website
 
-A modern, responsive portfolio website showcasing the skills, experience, and projects of Aliza Javed, an AI Developer and Python Engineer.
+A modern, responsive portfolio website showcasing the skills, experience, and projects of Aliza Javed, an AI Engineer working on LLM applications, RAG pipelines and AI agents with MCP.
 
 🚀 Features
 

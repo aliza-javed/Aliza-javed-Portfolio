@@ -2,9 +2,48 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aliza Javed | AI Developer & Python Engineer</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Aliza Javed | AI Engineer: LLMs, RAG &amp; AI Agents</title>
+  <meta name="description" content="Aliza Javed is an AI Engineer at ClaimCare (Islamabad, Pakistan) building LLM applications, RAG pipelines, MCP-connected AI agents and computer vision systems. Open to collaborating with teams worldwide." />
+  <meta name="author" content="Aliza Javed" />
+  <meta name="keywords" content="Aliza Javed, AI Engineer, LLM, RAG, AI agents, Model Context Protocol, MCP, computer vision, NLP, Python, TypeScript, Pakistan" />
+  <meta name="theme-color" content="#2563eb" />
+  <meta name="color-scheme" content="light dark" />
+
+  <!-- Social share preview (LinkedIn, WhatsApp, Slack, X).
+       After hosting, replace the image path with the full URL, e.g. https://your-domain.com/assets/images/og-cover.png -->
+  <meta property="og:type" content="profile" />
+  <meta property="og:title" content="Aliza Javed | AI Engineer" />
+  <meta property="og:description" content="I build production AI: LLM applications, RAG pipelines, MCP-connected agents and computer vision." />
+  <meta property="og:image" content="assets/images/my-avatar.png" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="profile:first_name" content="Aliza" />
+  <meta property="profile:last_name" content="Javed" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Aliza Javed | AI Engineer" />
+  <meta name="twitter:description" content="LLM applications, RAG pipelines, MCP-connected AI agents and computer vision." />
+  <meta name="twitter:image" content="assets/images/my-avatar.png" />
+
+  <!-- Structured data so search engines understand who this page is about -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Aliza Javed",
+    "jobTitle": "AI Engineer",
+    "worksFor": { "@type": "Organization", "name": "ClaimCare" },
+    "address": { "@type": "PostalAddress", "addressLocality": "Islamabad", "addressCountry": "PK" },
+    "email": "mailto:alizajaved62642@gmail.com",
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "The Islamia University of Bahawalpur" },
+    "knowsAbout": ["Large Language Models", "Retrieval-Augmented Generation", "AI Agents", "Model Context Protocol", "Computer Vision", "Natural Language Processing", "Python", "TypeScript"],
+    "knowsLanguage": ["English", "Urdu", "Punjabi"],
+    "sameAs": ["https://www.linkedin.com/in/aliza-javed/", "https://github.com/aliza-javed"]
+  }
+  </script>
   <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/animations.css" />
+  <link rel="stylesheet" href="assets/css/about.css" />
+  <link rel="stylesheet" href="assets/css/chatbot.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -13,6 +52,19 @@
 </head>
 
 <body>
+  <!-- Preloader -->
+  <div id="preloader" aria-hidden="true">
+    <div class="loader-ring"><span class="loader-initials">AJ</span></div>
+    <div class="loader-name">
+      <span style="--i:0">A</span><span style="--i:1">l</span><span style="--i:2">i</span><span style="--i:3">z</span><span style="--i:4">a</span>
+      <span style="--i:5">&nbsp;</span>
+      <span style="--i:6">J</span><span style="--i:7">a</span><span style="--i:8">v</span><span style="--i:9">e</span><span style="--i:10">d</span>
+    </div>
+  </div>
+
+  <!-- Scroll progress -->
+  <div id="scroll-progress" aria-hidden="true"></div>
+
   <!-- Navigation -->
   <nav class="navbar">
     <div class="nav-container">
@@ -27,7 +79,7 @@
         <li><a href="#skills" class="nav-link">Skills</a></li>
         <li><a href="#contact" class="nav-link">Contact</a></li>
       </ul>
-      <button class="hamburger" id="hamburger">
+      <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
         <i class="fas fa-bars"></i>
       </button>
       <div class="theme-toggle">
@@ -40,14 +92,18 @@
   <main>
    <!-- Hero Section -->
 <section id="home" class="hero">
+  <canvas id="hero-canvas" aria-hidden="true"></canvas>
+  <div class="hero-blob blob-1" aria-hidden="true"></div>
+  <div class="hero-blob blob-2" aria-hidden="true"></div>
   <div class="container">
     <div class="hero-content">
       <div class="hero-text">
         <h1 class="hero-title">Hi, I'm <span class="highlight">Aliza Javed</span></h1>
-        <h2 class="hero-subtitle">AI Developer & Python Engineer</h2>
+        <h2 class="hero-subtitle">AI Engineer</h2>
+        <p class="hero-location"><i class="fas fa-location-dot"></i> Islamabad, Pakistan <span aria-hidden="true">·</span> <i class="fas fa-earth-americas"></i> Collaborating with teams across time zones</p>
         <p class="hero-description">
-          Building intelligent systems with Python, Django, and Machine Learning. 
-          Passionate about creating AI solutions that solve real-world problems.
+          I build production AI systems: LLM applications, RAG pipelines, tool-using agents connected
+          through the Model Context Protocol (MCP), and computer vision models that solve real-world problems.
         </p>
         <div class="hero-buttons">
           <a href="#contact" class="btn btn-primary">Get In Touch</a>
@@ -81,50 +137,135 @@
             </div>
             <div class="floating-element ai">
               <i class="fas fa-robot"></i>
-              <span class="tooltip">AI/ML</span>
+              <span class="tooltip">LLMs &amp; Agents</span>
             </div>
             <div class="floating-element django">
-              <i class="fab fa-python"></i>
-              <span class="tooltip">Django</span>
+              <i class="fas fa-plug"></i>
+              <span class="tooltip">MCP</span>
             </div>
           </div>
         </div>
       </div>
     </div>
   </div>
+  <a href="#about" class="scroll-indicator" aria-label="Scroll to About"><span></span></a>
 </section>
+
+    <!-- Tech marquee -->
+    <div class="tech-marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span><i class="fab fa-python"></i> Python</span>
+        <span><i class="fas fa-robot"></i> LLM Applications</span>
+        <span><i class="fas fa-database"></i> RAG Pipelines</span>
+        <span><i class="fas fa-plug"></i> MCP Agents</span>
+        <span><i class="fas fa-eye"></i> Computer Vision</span>
+        <span><i class="fas fa-language"></i> NLP</span>
+        <span><i class="fas fa-fire"></i> PyTorch</span>
+        <span><i class="fas fa-brain"></i> TensorFlow</span>
+        <span><i class="fas fa-face-smile"></i> Hugging Face</span>
+        <span><i class="fas fa-server"></i> Django</span>
+        <span><i class="fas fa-chart-bar"></i> Power BI</span>
+        <span><i class="fab fa-python"></i> Python</span>
+        <span><i class="fas fa-robot"></i> LLM Applications</span>
+        <span><i class="fas fa-database"></i> RAG Pipelines</span>
+        <span><i class="fas fa-plug"></i> MCP Agents</span>
+        <span><i class="fas fa-eye"></i> Computer Vision</span>
+        <span><i class="fas fa-language"></i> NLP</span>
+        <span><i class="fas fa-fire"></i> PyTorch</span>
+        <span><i class="fas fa-brain"></i> TensorFlow</span>
+        <span><i class="fas fa-face-smile"></i> Hugging Face</span>
+        <span><i class="fas fa-server"></i> Django</span>
+        <span><i class="fas fa-chart-bar"></i> Power BI</span>
+      </div>
+    </div>
 
     <!-- About Section -->
     <section id="about" class="about section">
       <div class="container">
         <h2 class="section-title">About Me</h2>
-        <div class="about-content">
-          <div class="about-text">
-            <p>
-              I am an AI Developer and Python Engineer with strong experience in machine learning,
-              Django-based web applications, automation, and AI instruction. I have worked on real-world
-              AI systems, data analytics projects, and scalable backend applications while also mentoring
-              students in Python and artificial intelligence.
-            </p>
-            <div class="about-details">
-              <div class="detail">
-                <h3>Location</h3>
-                <p><i class="fas fa-map-marker-alt"></i> Islamabad, Pakistan</p>
+        <div class="ab-grid">
+
+          <!-- Left: profile as code -->
+          <div class="ab-visual">
+            <!-- Your photo: save it as assets/images/aliza-photo.jpg (portrait, at least 800x1000).
+                 Until that file exists, the illustrated avatar is shown instead. -->
+            <figure class="ab-photo">
+              <img src="assets/images/aliza-photo.jpg" alt="Aliza Javed, AI Engineer"
+                   width="800" height="1000" loading="lazy"
+                   onerror="this.onerror=null;this.src='assets/images/my-avatar.png';this.classList.add('is-fallback')">
+            </figure>
+            <div class="ab-editor" aria-label="Aliza's profile written as Python code">
+              <div class="ab-editor-bar">
+                <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+                <span class="ab-file"><i class="fab fa-python"></i> aliza.py</span>
               </div>
-              <div class="detail">
-                <h3>Email</h3>
-                <p><i class="fas fa-envelope"></i> alizajaved62642@gmail.com</p>
-              </div>
-              <div class="detail">
-                <h3>Phone</h3>
-                <p><i class="fas fa-phone"></i> +92 329-6264121</p>
+<pre class="ab-code"><code><span class="ln">1</span><span class="kw">class</span> <span class="cls">AlizaJaved</span>:
+<span class="ln">2</span>    role      = <span class="str">"AI Engineer @ ClaimCare"</span>
+<span class="ln">3</span>    location  = <span class="str">"Islamabad, Pakistan"</span>
+<span class="ln">4</span>    education = <span class="str">"BS Artificial Intelligence"</span>
+<span class="ln">5</span>    focus     = [<span class="str">"LLMs"</span>, <span class="str">"RAG"</span>, <span class="str">"MCP Agents"</span>,
+<span class="ln">6</span>                 <span class="str">"Computer Vision"</span>]
+<span class="ln">7</span>    students  = <span class="num">200</span>  <span class="cm"># and counting</span>
+<span class="ln">8</span>
+<span class="ln">9</span>    <span class="kw">def</span> <span class="fn">mission</span>(<span class="self">self</span>):
+<span class="ln">10</span>        <span class="kw">return</span> <span class="str">"Ship AI that solves real problems"</span><span class="ab-caret"></span></code></pre>
+            </div>
+            <div class="ab-badge">
+              <i class="ab-live"></i>
+              <div>
+                <strong>AI Engineer at ClaimCare</strong>
+                <span>Islamabad, Pakistan · UTC+5</span>
               </div>
             </div>
-            <div class="social-links">
-              <a href="https://linkedin.com/in/AlizaJaved" target="_blank" class="social-link">
+            <div class="ab-float ab-float-1"><i class="fas fa-brain"></i> LLMs &amp; RAG</div>
+            <div class="ab-float ab-float-2"><i class="fas fa-plug"></i> MCP</div>
+          </div>
+
+          <!-- Right: story -->
+          <div class="ab-text">
+            <span class="ab-eyebrow">Get to know me</span>
+            <h3 class="ab-heading">I turn AI ideas into <span>products people actually use.</span></h3>
+            <p>
+              I'm an AI Engineer at <strong>ClaimCare</strong> in Islamabad with a Bachelor in Artificial Intelligence.
+              I design and ship AI systems end to end: fine-tuning models, building RAG pipelines over private data,
+              and connecting LLM agents to real tools and data through the Model Context Protocol (MCP).
+            </p>
+            <p>
+              My background in Django backends, data analytics and QA automation helps me take models from
+              notebook to production, and I love mentoring students in Python and AI.
+            </p>
+
+            <div class="ab-cards">
+              <div class="ab-card">
+                <span class="ab-ic c1"><i class="fas fa-robot"></i></span>
+                <div><h4>LLM &amp; RAG Apps</h4><p>Chatbots and assistants grounded in your data.</p></div>
+              </div>
+              <div class="ab-card">
+                <span class="ab-ic c2"><i class="fas fa-plug"></i></span>
+                <div><h4>AI Agents &amp; MCP</h4><p>Agents that use real tools, safely.</p></div>
+              </div>
+              <div class="ab-card">
+                <span class="ab-ic c3"><i class="fas fa-eye"></i></span>
+                <div><h4>Computer Vision</h4><p>Real-time detection with YOLOv8 &amp; OpenCV.</p></div>
+              </div>
+              <div class="ab-card">
+                <span class="ab-ic c4"><i class="fas fa-chalkboard-teacher"></i></span>
+                <div><h4>Teaching AI</h4><p>200+ students trained in Python &amp; AI.</p></div>
+              </div>
+            </div>
+
+            <ul class="ab-info">
+              <li><i class="fas fa-map-marker-alt"></i> Islamabad, Pakistan (UTC+5)</li>
+              <li><i class="fas fa-envelope"></i> <a href="mailto:alizajaved62642@gmail.com">alizajaved62642@gmail.com</a></li>
+              <li><i class="fas fa-phone"></i> <a href="tel:+923296264121">+92 329 626 4121</a></li>
+            </ul>
+
+            <div class="ab-actions">
+              <a href="#contact" class="btn ab-btn-main">Let's Talk <i class="fas fa-arrow-right"></i></a>
+              <a href="https://www.linkedin.com/in/aliza-javed/" target="_blank" rel="noopener" class="social-link" aria-label="LinkedIn">
                 <i class="fab fa-linkedin"></i>
               </a>
-              <a href="https://github.com/Alizajaved" target="_blank" class="social-link">
+              <a href="https://github.com/aliza-javed" target="_blank" rel="noopener" class="social-link" aria-label="GitHub">
                 <i class="fab fa-github"></i>
               </a>
             </div>
@@ -139,45 +280,52 @@
         <h2 class="section-title">Experience</h2>
         <div class="timeline">
           <div class="timeline-item">
-            <div class="timeline-date">August 2025 – Present</div>
-            <h3 class="timeline-title">AI Developer — Remote</h3>
-            <p>Working on AI automation, model fine tuning, and Python-based intelligent systems. Contributing to projects involving NLP, computer vision, and data-driven automation.</p>
+            <div class="timeline-date">2026 – Present</div>
+            <h3 class="timeline-title">AI Engineer — ClaimCare</h3>
+            <p class="timeline-place"><i class="fas fa-location-dot"></i> Islamabad, Pakistan · Full-time</p>
+            <p>Building LLM-powered applications, RAG pipelines and AI agents that use MCP to connect models to external tools and data. Fine-tuning models and shipping Python-based intelligent systems across NLP, computer vision and workflow automation.</p>
           </div>
-          
+
           <div class="timeline-item">
-            <div class="timeline-date">June 2024 – Present</div>
-            <h3 class="timeline-title">Data Analyst Intern – Great Learning / Coursera</h3>
-            <p>Analyzed 50K+ records using Python, SQL, and Excel, improving reporting efficiency by 35% through Power BI dashboards.</p>
+            <div class="timeline-date">Jul 2025 – Oct 2025</div>
+            <h3 class="timeline-title">Python Instructor — Hira Science College (PGC)</h3>
+            <p class="timeline-place"><i class="fas fa-location-dot"></i> Pakistan · On-site</p>
+            <p>Taught Python programming and core AI concepts to undergraduate students. Designed the curriculum, ran lab sessions and supervised mini-projects.</p>
           </div>
-          
+
           <div class="timeline-item">
-            <div class="timeline-date">July 2025 – October 2025</div>
-            <h3 class="timeline-title">Python Instructor — Hira Science College, PGC</h3>
-            <p>Taught Python programming and basic AI concepts to undergraduate students. Designed curriculum, conducted lab sessions, and supervised mini-projects.</p>
+            <div class="timeline-date">Jun 2024 – Present</div>
+            <h3 class="timeline-title">Data Analyst Intern — Great Learning / Coursera</h3>
+            <p class="timeline-place"><i class="fas fa-earth-americas"></i> Remote</p>
+            <p>Analyzed 50K+ records using Python, SQL and Excel, improving reporting efficiency by 35% through Power BI dashboards.</p>
           </div>
-          
+
           <div class="timeline-item">
-            <div class="timeline-date">March 2023 – Present</div>
-            <h3 class="timeline-title">Project Management Assistant — Freelance (UK Client)</h3>
-            <p>Coordinated 5+ international projects and enhanced team productivity by implementing Agile and Scrum methods.</p>
+            <div class="timeline-date">Mar 2023 – Present</div>
+            <h3 class="timeline-title">Project Management Assistant — Freelance</h3>
+            <p class="timeline-place"><i class="fas fa-earth-americas"></i> Remote · Client based in the United Kingdom</p>
+            <p>Coordinated 5+ international projects and improved team productivity by introducing Agile and Scrum practices.</p>
           </div>
-          
+
           <div class="timeline-item">
-            <div class="timeline-date">May 2022 – November 2023</div>
-            <h3 class="timeline-title">Web Developer – Enigmatix, Bahawalpur</h3>
-            <p>Developed and deployed 4 Django apps, reducing errors by 20% and improving scalability and user experience.</p>
+            <div class="timeline-date">Nov 2022 – Jan 2023</div>
+            <h3 class="timeline-title">QA Tester — Millionaire Tech</h3>
+            <p class="timeline-place"><i class="fas fa-location-dot"></i> Lahore, Pakistan</p>
+            <p>Automated testing with Selenium, increasing test coverage by 40% and reducing post-release defects by 25%.</p>
           </div>
-          
+
           <div class="timeline-item">
-            <div class="timeline-date">June 2022 – May 2024</div>
-            <h3 class="timeline-title">AI Trainer & Instructor – AI Cadmey, Remote</h3>
-            <p>Delivered 100+ Python and AI sessions to 200+ students, boosting course completion rates by 40%.</p>
+            <div class="timeline-date">Jun 2022 – May 2024</div>
+            <h3 class="timeline-title">AI Trainer &amp; Instructor — AI Cadmey</h3>
+            <p class="timeline-place"><i class="fas fa-earth-americas"></i> Remote</p>
+            <p>Delivered 100+ Python and AI sessions to 200+ students, increasing course completion rates by 40%.</p>
           </div>
-          
+
           <div class="timeline-item">
-            <div class="timeline-date">November 2022 – January 2023</div>
-            <h3 class="timeline-title">QA Tester – Millionaire Tech, Lahore</h3>
-            <p>Performed automated testing with Selenium, improving coverage by 40% and cutting post-release defects by 25%.</p>
+            <div class="timeline-date">May 2022 – Nov 2023</div>
+            <h3 class="timeline-title">Web Developer — Enigmatix</h3>
+            <p class="timeline-place"><i class="fas fa-location-dot"></i> Bahawalpur, Pakistan</p>
+            <p>Developed and deployed 4 Django applications, reducing errors by 20% and improving scalability and user experience.</p>
           </div>
         </div>
       </div>
@@ -205,7 +353,7 @@
             <div class="project-icon">
               <i class="fas fa-robot"></i>
             </div>
-            <h3 class="project-title">Intelligent Chatbot for Customer Support</h3>
+            <h3 class="project-title">LLM Customer Support Assistant (RAG)</h3>
             <p class="project-description">Developed a customer query chatbot using Python, Transformer models, and RAG pipelines. Reduced manual response workload by 60% during testing.</p>
             <div class="project-tags">
               <span class="tag">Python</span>
@@ -257,7 +405,7 @@
             <div class="project-icon">
               <i class="fas fa-chart-bar"></i>
             </div>
-            <h3 class="project-title">Capstore Retail Analytics</h3>
+            <h3 class="project-title">Capstone Retail Analytics</h3>
             <p class="project-description">Developed an end-to-end retail analytics solution integrating ETL pipelines and dashboards; improved reporting accuracy by 30%.</p>
             <div class="project-tags">
               <span class="tag">Python</span>
@@ -307,24 +455,36 @@
             </h3>
             <div class="skill-items">
               <span class="skill-item">Python</span>
+              <span class="skill-item">TypeScript</span>
+              <span class="skill-item">JavaScript</span>
               <span class="skill-item">SQL</span>
+              <span class="skill-item">Bash / Shell</span>
+              <span class="skill-item">R</span>
+              <span class="skill-item">C++</span>
+              <span class="skill-item">Java</span>
               <span class="skill-item">HTML</span>
               <span class="skill-item">CSS</span>
-              <span class="skill-item">JavaScript</span>
+              <span class="skill-item">JSON</span>
+              <span class="skill-item">YAML</span>
+              <span class="skill-item">Markdown</span>
             </div>
           </div>
           
           <div class="skill-category">
             <h3 class="skill-category-title">
               <i class="fas fa-brain"></i>
-              AI & Machine Learning
+              AI Engineering
             </h3>
             <div class="skill-items">
+              <span class="skill-item">LLM Applications</span>
+              <span class="skill-item">RAG Pipelines</span>
+              <span class="skill-item">AI Agents &amp; Tool Use</span>
+              <span class="skill-item">Model Context Protocol (MCP)</span>
+              <span class="skill-item">Prompt Engineering</span>
+              <span class="skill-item">Model Fine-Tuning</span>
               <span class="skill-item">NLP</span>
               <span class="skill-item">Computer Vision</span>
-              <span class="skill-item">LLMs</span>
               <span class="skill-item">Predictive Modeling</span>
-              <span class="skill-item">Model Fine-Tuning</span>
               <span class="skill-item">Data Preprocessing</span>
               <span class="skill-item">Feature Engineering</span>
             </div>
@@ -344,7 +504,18 @@
               <span class="skill-item">Scikit-learn</span>
               <span class="skill-item">TensorFlow</span>
               <span class="skill-item">PyTorch</span>
+              <span class="skill-item">Hugging Face Transformers</span>
               <span class="skill-item">OpenCV</span>
+              <span class="skill-item">YOLOv8</span>
+              <span class="skill-item">LangChain</span>
+              <span class="skill-item">LlamaIndex</span>
+              <span class="skill-item">OpenAI &amp; Claude APIs</span>
+              <span class="skill-item">FastAPI</span>
+              <span class="skill-item">Flask</span>
+              <span class="skill-item">Node.js</span>
+              <span class="skill-item">React</span>
+              <span class="skill-item">Next.js</span>
+              <span class="skill-item">REST APIs</span>
             </div>
           </div>
           
@@ -362,6 +533,14 @@
               <span class="skill-item">Linux Terminal</span>
               <span class="skill-item">Google Colab</span>
               <span class="skill-item">Jupyter Notebook</span>
+              <span class="skill-item">Docker</span>
+              <span class="skill-item">Postman</span>
+              <span class="skill-item">PostgreSQL</span>
+              <span class="skill-item">MySQL</span>
+              <span class="skill-item">MongoDB</span>
+              <span class="skill-item">Pinecone</span>
+              <span class="skill-item">ChromaDB</span>
+              <span class="skill-item">FAISS</span>
             </div>
           </div>
         </div>
@@ -375,14 +554,14 @@
         <div class="education-content">
           <div class="education-item">
             <h3 class="education-title">Bachelor in Artificial Intelligence</h3>
-            <p class="education-institution">Islamia University of Bahawalpur</p>
+            <p class="education-institution">The Islamia University of Bahawalpur, Pakistan</p>
             <p class="education-duration">November 2021 – May 2025</p>
             <p class="education-details">Focused on AI, machine learning, and data analytics with hands-on experience in Python-based projects.</p>
           </div>
           
           <div class="education-item">
             <h3 class="education-title">Intermediate in Computer Science (ICS)</h3>
-            <p class="education-institution">Punjab College of Commerce and Computer Science, Haroonabad</p>
+            <p class="education-institution">Punjab College of Commerce and Computer Science, Haroonabad, Pakistan</p>
             <p class="education-duration">January 2019 – December 2021</p>
             <p class="education-details">Studied foundational computer science, programming, math, statistics, and database management.</p>
           </div>
@@ -432,6 +611,10 @@
     <section id="contact" class="contact section">
       <div class="container">
         <h2 class="section-title">Get In Touch</h2>
+        <p class="contact-intro">
+          Have a project, role or idea in mind? I work with people across time zones and usually reply within
+          one business day.
+        </p>
         <div class="contact-content">
           <div class="contact-info">
             <div class="contact-item">
@@ -445,46 +628,52 @@
               <i class="fas fa-phone"></i>
               <div>
                 <h3>Phone</h3>
-                <a href="tel:+923296264121">+92 329-6264121</a>
+                <a href="tel:+923296264121">+92 329 626 4121</a>
               </div>
             </div>
             <div class="contact-item">
               <i class="fas fa-map-marker-alt"></i>
               <div>
-                <h3>Location</h3>
-                <p>Islamabad, Pakistan</p>
+                <h3>Location &amp; time zone</h3>
+                <p>Islamabad, Pakistan · PKT (UTC+5)</p>
+                <p class="local-time" id="localTime" aria-live="off"></p>
               </div>
             </div>
             <div class="contact-item">
               <i class="fab fa-linkedin"></i>
               <div>
                 <h3>LinkedIn</h3>
-                <a href="https://linkedin.com/in/AlizaJaved" target="_blank">linkedin.com/in/AlizaJaved</a>
+                <a href="https://www.linkedin.com/in/aliza-javed/" target="_blank" rel="noopener">linkedin.com/in/aliza-javed</a>
               </div>
             </div>
             <div class="contact-item">
               <i class="fab fa-github"></i>
               <div>
                 <h3>GitHub</h3>
-                <a href="https://github.com/Alizajaved" target="_blank">github.com/Alizajaved</a>
+                <a href="https://github.com/aliza-javed" target="_blank" rel="noopener">github.com/aliza-javed</a>
               </div>
             </div>
           </div>
           <div class="contact-form">
-            <form id="contactForm">
+            <form id="contactForm" novalidate>
               <div class="form-group">
-                <input type="text" id="name" placeholder="Your Name" required />
+                <label for="name" class="sr-only">Your name</label>
+                <input type="text" id="name" name="name" placeholder="Your Name" autocomplete="name" required />
               </div>
               <div class="form-group">
-                <input type="email" id="email" placeholder="Your Email" required />
+                <label for="email" class="sr-only">Your email</label>
+                <input type="email" id="email" name="email" placeholder="Your Email" autocomplete="email" required />
               </div>
               <div class="form-group">
-                <input type="text" id="subject" placeholder="Subject" required />
+                <label for="subject" class="sr-only">Subject</label>
+                <input type="text" id="subject" name="subject" placeholder="Subject" required />
               </div>
               <div class="form-group">
-                <textarea id="message" placeholder="Your Message" rows="5" required></textarea>
+                <label for="message" class="sr-only">Message</label>
+                <textarea id="message" name="message" placeholder="Your Message" rows="5" required></textarea>
               </div>
-              <button type="submit" class="btn btn-primary">Send Message</button>
+              <button type="submit" class="btn btn-primary">Send Message <i class="fas fa-paper-plane"></i></button>
+              <p class="form-note">Clicking send opens your email app with the message ready to go.</p>
             </form>
           </div>
         </div>
@@ -496,8 +685,8 @@
   <footer class="footer">
     <div class="container">
       <div class="footer-content">
-        <p class="footer-text">© 2025 Aliza Javed. All rights reserved.</p>
-        <p class="footer-subtext">AI Developer | Python Engineer | Django Developer</p>
+        <p class="footer-text">© <span id="year">2026</span> Aliza Javed. All rights reserved.</p>
+        <p class="footer-subtext">AI Engineer | LLMs, RAG &amp; Agents | MCP</p>
         <div class="footer-links">
           <a href="#home">Home</a>
           <a href="#about">About</a>
@@ -510,6 +699,14 @@
     </div>
   </footer>
 
+  <!-- Back to top -->
+  <button id="back-to-top" aria-label="Back to top">
+    <svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="23"></circle></svg>
+    <i class="fas fa-arrow-up"></i>
+  </button>
+
   <script src="assets/js/script.js"></script>
+  <script src="assets/js/animations.js"></script>
+  <script src="assets/js/chatbot.js"></script>
 </body>
 </html>

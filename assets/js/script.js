@@ -7,17 +7,33 @@ const contactForm = document.getElementById('contactForm');
 
 // Mobile Navigation Toggle
 hamburger.addEventListener('click', () => {
-  navMenu.classList.toggle('active');
-  hamburger.innerHTML = navMenu.classList.contains('active') 
-    ? '<i class="fas fa-times"></i>' 
-    : '<i class="fas fa-bars"></i>';
+  const isOpen = navMenu.classList.toggle('active');
+  hamburger.innerHTML = isOpen ? '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+  hamburger.setAttribute('aria-expanded', String(isOpen));
+  hamburger.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
 });
+
+// Footer year
+const yearEl = document.getElementById('year');
+if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+// Aliza's local time (Islamabad) for international visitors
+const localTimeEl = document.getElementById('localTime');
+if (localTimeEl) {
+  const fmt = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'Asia/Karachi', hour: 'numeric', minute: '2-digit', weekday: 'short'
+  });
+  const tick = () => { localTimeEl.innerHTML = '<i class="far fa-clock"></i> My local time: ' + fmt.format(new Date()); };
+  tick();
+  setInterval(tick, 30000);
+}
 
 // Close mobile menu when clicking on a link
 navLinks.forEach(link => {
   link.addEventListener('click', () => {
     navMenu.classList.remove('active');
     hamburger.innerHTML = '<i class="fas fa-bars"></i>';
+    hamburger.setAttribute('aria-expanded', 'false');
     
     // Update active link
     navLinks.forEach(item => item.classList.remove('active'));
@@ -48,23 +64,42 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
   });
 });
 
-// Theme Toggle
-themeIcon.addEventListener('click', () => {
-  const isDark = document.body.classList.toggle('dark-theme');
-  themeIcon.className = isDark ? 'fas fa-sun' : 'fas fa-moon';
-  
-  // Save theme preference
-  localStorage.setItem('theme', isDark ? 'dark' : 'light');
-});
+// Theme Toggle (whole round button is clickable + keyboard accessible)
+const themeToggle = document.querySelector('.theme-toggle');
 
-// Load saved theme preference
-window.addEventListener('DOMContentLoaded', () => {
-  const savedTheme = localStorage.getItem('theme');
-  if (savedTheme === 'dark') {
-    document.body.classList.add('dark-theme');
-    themeIcon.className = 'fas fa-sun';
+function applyTheme(isDark) {
+  document.body.classList.toggle('dark-theme', isDark);
+  themeIcon.className = isDark ? 'fas fa-sun' : 'fas fa-moon';
+  themeToggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+  themeToggle.setAttribute('aria-pressed', String(isDark));
+}
+
+function toggleTheme() {
+  const isDark = !document.body.classList.contains('dark-theme');
+  applyTheme(isDark);
+  try { localStorage.setItem('theme', isDark ? 'dark' : 'light'); } catch (e) {}
+  themeToggle.classList.remove('spin');
+  void themeToggle.offsetWidth; // restart the icon animation
+  themeToggle.classList.add('spin');
+}
+
+themeToggle.setAttribute('role', 'button');
+themeToggle.setAttribute('tabindex', '0');
+themeToggle.addEventListener('click', toggleTheme);
+themeToggle.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' || e.key === ' ') {
+    e.preventDefault();
+    toggleTheme();
   }
 });
+
+// Load saved theme, otherwise follow the device setting
+(function initTheme() {
+  let saved = null;
+  try { saved = localStorage.getItem('theme'); } catch (e) {}
+  const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  applyTheme(saved ? saved === 'dark' : systemDark);
+})();
 
 // Form Submission
 if (contactForm) {
@@ -72,17 +107,29 @@ if (contactForm) {
     e.preventDefault();
     
     const formData = {
-      name: document.getElementById('name').value,
-      email: document.getElementById('email').value,
-      subject: document.getElementById('subject').value,
-      message: document.getElementById('message').value
+      name: document.getElementById('name').value.trim(),
+      email: document.getElementById('email').value.trim(),
+      subject: document.getElementById('subject').value.trim(),
+      message: document.getElementById('message').value.trim()
     };
-    
-    // Here you would typically send the form data to a server
-    // For now, we'll just show a success message
-    showNotification('Message sent successfully!', 'success');
-    
-    // Reset form
+
+    if (!formData.name || !formData.email || !formData.subject || !formData.message) {
+      showNotification('Please fill in all fields.', 'error');
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
+      showNotification('Please enter a valid email address.', 'error');
+      return;
+    }
+
+    // No server on this static site: open the visitor's email app with the message filled in.
+    const body = `${formData.message}\n\n— ${formData.name}\n${formData.email}`;
+    window.location.href =
+      'mailto:alizajaved62642@gmail.com' +
+      '?subject=' + encodeURIComponent(formData.subject) +
+      '&body=' + encodeURIComponent(body);
+
+    showNotification('Your email app is opening with the message ready to send.', 'success');
     contactForm.reset();
   });
 }
@@ -196,50 +243,7 @@ notificationStyles.textContent = `
 `;
 document.head.appendChild(notificationStyles);
 
-// Scroll animations
-const observerOptions = {
-  threshold: 0.1,
-  rootMargin: '0px 0px -50px 0px'
-};
-
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('animated');
-    }
-  });
-}, observerOptions);
-
-// Observe elements for animation
-document.querySelectorAll('.project-card, .skill-category, .timeline-item').forEach(el => {
-  observer.observe(el);
-});
-
-// Add CSS for animations
-const animationStyles = document.createElement('style');
-animationStyles.textContent = `
-  .project-card, .skill-category, .timeline-item {
-    opacity: 0;
-    transform: translateY(30px);
-    transition: opacity 0.6s ease, transform 0.6s ease;
-  }
-  
-  .project-card.animated, 
-  .skill-category.animated, 
-  .timeline-item.animated {
-    opacity: 1;
-    transform: translateY(0);
-  }
-  
-  .project-card:nth-child(2) { transition-delay: 0.1s; }
-  .project-card:nth-child(3) { transition-delay: 0.2s; }
-  .project-card:nth-child(4) { transition-delay: 0.3s; }
-  .project-card:nth-child(5) { transition-delay: 0.4s; }
-  .project-card:nth-child(6) { transition-delay: 0.5s; }
-  .project-card:nth-child(7) { transition-delay: 0.6s; }
-  .project-card:nth-child(8) { transition-delay: 0.7s; }
-`;
-document.head.appendChild(animationStyles);
+// Scroll-reveal animations live in assets/js/animations.js
 
 // Update active nav link on scroll
 window.addEventListener('scroll', () => {

@@ -1104,3 +1104,257 @@ h1, h2, h3, h4 {
     grid-template-columns: 1fr;
   }
 }
+/* =========================================================
+   Dark theme (body.dark-theme, toggled by the moon/sun icon)
+   ========================================================= */
+body.dark-theme {
+  --light: #0b1120;          /* page background */
+  --dark: #e2e8f0;           /* main text */
+  --secondary: #f1f5f9;      /* headings */
+  --gray: #94a3b8;           /* muted text */
+  --light-gray: #1e293b;     /* tags, chips, borders */
+  --surface: #111a2e;        /* cards */
+  --surface-border: #1f2a44;
+  --shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 14px 34px rgba(0, 0, 0, 0.55);
+  color-scheme: dark;
+}
+
+/* smooth switch between themes */
+body,
+.navbar, .nav-menu, .detail, .social-link, .project-card, .skill-category,
+.education-item, .certification-item, .contact-item, .contact-form,
+.form-group input, .form-group textarea, .footer, .tag, .skill-item,
+.section-title, .tech-marquee, #back-to-top, .floating-element {
+  transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease, transform 0.3s ease;
+}
+
+body.dark-theme .navbar {
+  background: rgba(11, 17, 32, 0.85);
+  box-shadow: 0 1px 0 var(--surface-border);
+}
+
+body.dark-theme .hero {
+  background: linear-gradient(-45deg, #1e1b4b, #312e81, #4c1d95, #1e3a8a);
+  background-size: 400% 400%;
+}
+
+body.dark-theme .btn-primary { background: #f8fafc; color: #1e3a8a; }
+
+body.dark-theme .detail,
+body.dark-theme .social-link,
+body.dark-theme .timeline-content,
+body.dark-theme .project-card,
+body.dark-theme .skill-category,
+body.dark-theme .education-item,
+body.dark-theme .certification-item,
+body.dark-theme .contact-item,
+body.dark-theme .contact-form,
+body.dark-theme .floating-element,
+body.dark-theme #back-to-top {
+  background: var(--surface);
+  border: 1px solid var(--surface-border);
+}
+
+body.dark-theme .social-link:hover { background: var(--primary); color: #fff; }
+
+body.dark-theme .project-icon,
+body.dark-theme .skill-category-title,
+body.dark-theme .detail h3,
+body.dark-theme .education-institution,
+body.dark-theme .contact-item i,
+body.dark-theme .certification-item i,
+body.dark-theme .social-link { color: #60a5fa; }
+
+body.dark-theme .floating-element.django { color: #4ade80; }
+
+body.dark-theme .tooltip { background: #f1f5f9; color: #0f172a; }
+body.dark-theme .tooltip::after { border-top-color: #f1f5f9; }
+
+body.dark-theme .form-group input,
+body.dark-theme .form-group textarea {
+  background: #0b1120;
+  color: var(--dark);
+  border-color: var(--surface-border);
+}
+
+body.dark-theme .form-group input::placeholder,
+body.dark-theme .form-group textarea::placeholder { color: #64748b; }
+
+body.dark-theme .timeline::before { background: var(--surface-border); }
+body.dark-theme .timeline-item::before { background: var(--surface); }
+
+body.dark-theme .tech-marquee { background: #020617; }
+
+body.dark-theme .footer { background: #020617; color: #f1f5f9; }
+body.dark-theme .footer-links a { color: #f1f5f9; }
+
+@media (max-width: 768px) {
+  body.dark-theme .nav-menu { background: #0b1120; }
+}
+
+/* contact notification (styled in script.js) */
+body.dark-theme .notification { background: var(--surface); color: var(--dark); }
+
+/* theme button */
+.theme-toggle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.theme-toggle:hover { background: rgba(37, 99, 235, 0.1); color: var(--primary); }
+.theme-toggle:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+body.dark-theme .theme-toggle { color: #fbbf24; }
+body.dark-theme .theme-toggle:hover { background: rgba(251, 191, 36, 0.12); }
+
+.theme-toggle.spin i { animation: themeSpin 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); }
+@keyframes themeSpin {
+  from { transform: rotate(-180deg) scale(0.3); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+
+/* =========================================================
+   Zoom / screen-size fixes: keep the 100% layout intact
+   when the browser is zoomed or the window is narrower
+   ========================================================= */
+
+/* Fluid type so text shrinks smoothly instead of jumping */
+.hero-title { font-size: clamp(2rem, 4.4vw, 3.5rem); }
+.section-title { font-size: clamp(1.9rem, 3.4vw, 2.5rem); }
+.stat-number { font-size: clamp(1.8rem, 3vw, 2.5rem); }
+
+/* About: space between paragraph and cards; long email wraps */
+.about-text > p { margin-bottom: 2.5rem; }
+.detail p { flex-wrap: wrap; overflow-wrap: anywhere; }
+
+/* Floating hero icons never leave the screen */
+@media (max-width: 1200px) {
+  .floating-element.ai { right: 0; }
+}
+
+/* Stats stay in one row instead of stacking */
+@media (max-width: 768px) {
+  .hero-stats {
+    flex-direction: row;
+    justify-content: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+  .stat-text { font-size: 0.8rem; }
+}
+
+/* Timeline on tablets / phones / zoomed-in:
+   date sits above the title instead of off-screen */
+@media (max-width: 768px) {
+  .timeline::before,
+  .timeline-progress { left: 10px; }
+
+  .timeline-item {
+    padding-left: 36px;
+    padding-right: 0;
+  }
+
+  .timeline-date {
+    position: static;
+    display: inline-block;
+    width: auto;
+    padding: 4px 12px;
+    margin-bottom: 0.6rem;
+    font-size: 0.85rem;
+  }
+}
+
+/* Contact cards: long links wrap */
+.contact-item a,
+.contact-item p { overflow-wrap: anywhere; }
+
+/* Very small screens */
+@media (max-width: 480px) {
+  .container { padding: 0 16px; }
+  .floating-element.python { left: 4%; }
+  .certifications-grid,
+  .projects-grid { grid-template-columns: 1fr; }
+}
+
+/* Desktop timeline: wider date badges so dates don't break into 3 lines */
+@media (min-width: 769px) {
+  .timeline-date { width: 150px; font-size: 0.85rem; padding: 6px 10px; }
+  .timeline-item:nth-child(odd) .timeline-date { right: -170px; }
+  .timeline-item:nth-child(even) .timeline-date { left: -170px; }
+}
+
+/* =========================================================
+   International-ready additions
+   ========================================================= */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.hero-location {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  font-size: 0.95rem;
+  opacity: 0.9;
+  margin: -0.75rem 0 1.25rem;
+}
+
+.hero-location i { opacity: 0.85; }
+
+@media (max-width: 992px) {
+  .hero-location { justify-content: center; }
+}
+
+.timeline-place {
+  font-size: 0.85rem;
+  color: var(--gray);
+  margin-bottom: 0.4rem;
+}
+
+.timeline-place i { color: var(--primary); margin-right: 4px; }
+
+.contact-intro {
+  max-width: 620px;
+  margin: -1.5rem auto 3rem;
+  text-align: center;
+  color: var(--gray);
+  font-size: 1.05rem;
+}
+
+.local-time {
+  margin-top: 4px;
+  font-size: 0.85rem;
+  color: var(--primary) !important;
+}
+
+.local-time i { margin-right: 4px; }
+
+.form-note {
+  margin-top: 0.9rem;
+  font-size: 0.82rem;
+  color: var(--gray);
+}
+
+.contact-form .btn i { margin-left: 6px; }
+
+.contact-item .local-time i { font-size: 0.85rem; margin: 0 4px 0 0; color: inherit; }
+
+@media (max-width: 480px) {
+  .skill-items { gap: 0.5rem; }
+  .skill-item { padding: 6px 12px; font-size: 0.88rem; }
+  .skill-category, .project-card, .education-item { padding: 1.5rem; }
+}
