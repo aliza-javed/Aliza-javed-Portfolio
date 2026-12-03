@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aliza Javed – AI Engineer – Resume</title>
+  <meta name="description" content="Resume of Aliza Javed, AI Engineer and Python Developer: LLM applications, RAG pipelines, AI agents with MCP, deep learning and computer vision." />
+  <meta name="author" content="Aliza Javed" />
+  <meta name="theme-color" content="#1d4ed8" />
+  <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📄</text></svg>" />
+  <script>
+    // resume.html?ats  -> plain one-column version (used to build the ATS PDF)
+    if (/[?&]ats\b/.test(location.search)) document.documentElement.classList.add('ats');
+  </script>
+  <style>
+    /* ATS-safe design: real text, standard headings, common fonts, no tables, no images.
+       Two columns on screen/PDF; reading order in the file is: header > main > sidebar. */
+    :root {
+      --ink: #0f172a;
+      --text: #1f2937;
+      --muted: #4b5563;
+      --rule: #cbd5e1;
+      --accent: #1d4ed8;
+      --accent-soft: #eff4ff;
+      --side-bg: #f4f7fd;
+      --page-bg: #e9edf5;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+
+    body {
+      background: var(--page-bg);
+      color: var(--text);
+      font-family: Arial, Helvetica, "Liberation Sans", sans-serif;
+      font-size: 10pt;
+      line-height: 1.4;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* ---------- screen toolbar ---------- */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .toolbar .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .toolbar a, .toolbar button {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--rule);
+      background: #fff;
+      color: var(--ink);
+      font: 600 14px/1 Arial, Helvetica, sans-serif;
+      cursor: pointer;
+    }
+
+    .toolbar .primary { background: linear-gradient(135deg, #2563eb, #7c3aed); border-color: transparent; color: #fff; }
+    .toolbar a:hover, .toolbar button:hover { filter: brightness(0.96); }
+    .toolbar a:focus-visible, .toolbar button:focus-visible { outline: 3px solid #93c5fd; outline-offset: 2px; }
+
+    /* ---------- page ---------- */
+    .page {
+      width: 210mm;
+      max-width: calc(100% - 32px);
+      margin: 24px auto 48px;
+      background: #fff;
+      box-shadow: 0 10px 40px -12px rgba(15, 23, 42, 0.28);
+    }
+
+    /* header */
+    .head {
+      padding: 13mm 14mm 6mm;
+      border-bottom: 3px solid var(--accent);
+    }
+
+    h1 {
+      margin: 0;
+      color: var(--ink);
+      font-size: 24pt;
+      line-height: 1.1;
+      letter-spacing: 0.3px;
+    }
+
+    .headline {
+      margin: 4px 0 8px;
+      color: var(--accent);
+      font-size: 11.5pt;
+      font-weight: bold;
+    }
+
+    .contact { margin: 0; color: var(--muted); font-size: 9.3pt; }
+    .contact span { white-space: nowrap; }
+    .contact .sep { color: #94a3b8; margin: 0 5px; }
+
+    /* two columns */
+    .cols {
+      display: grid;
+      grid-template-columns: 1fr 64mm;
+    }
+
+    .main { padding: 6mm 7mm 10mm 14mm; }
+
+    .side {
+      padding: 6mm 12mm 10mm 7mm;
+      background: var(--side-bg);
+      border-left: 1px solid #e2e8f0;
+    }
+
+    h2 {
+      margin: 0 0 6px;
+      padding-bottom: 3px;
+      color: var(--ink);
+      border-bottom: 1.5px solid var(--accent);
+      font-size: 10.5pt;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+    }
+
+    section { margin-bottom: 12px; }
+    p { margin: 0 0 5px; }
+
+    .entry { margin-bottom: 8px; break-inside: avoid; page-break-inside: avoid; }
+    .entry-head { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+
+    h3 { margin: 0; color: var(--ink); font-size: 10.3pt; }
+    .date { white-space: nowrap; color: var(--accent); font-size: 9pt; font-weight: bold; }
+    .org { margin: 0 0 2px; color: var(--muted); font-size: 9.3pt; font-style: italic; }
+
+    ul { margin: 2px 0 0; padding-left: 14px; }
+    li { margin-bottom: 2px; }
+    li::marker { color: var(--accent); }
+
+    .tech { color: var(--muted); font-weight: normal; font-size: 9.2pt; }
+
+    /* sidebar blocks */
+    .side h2 { font-size: 10pt; }
+    .side section { margin-bottom: 11px; }
+
+    .skill-group { margin-bottom: 6px; break-inside: avoid; }
+    .skill-group h3 { font-size: 9.4pt; color: var(--accent); margin-bottom: 1px; }
+    .skill-group p { margin: 0; font-size: 9.2pt; line-height: 1.38; }
+
+    .side .entry h3 { font-size: 9.6pt; }
+    .side .org { font-size: 8.9pt; }
+    .side .date { font-size: 8.6pt; }
+    .side ul { padding-left: 12px; font-size: 9.1pt; }
+
+    .wins ul {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 18px;
+      padding-left: 14px;
+    }
+    .wins li { margin: 0; }
+    .wins strong { color: var(--accent); }
+    .ats .wins ul { display: block; }
+
+    /* ---------- plain ATS version: one column, same text ---------- */
+    .ats .cols { display: block; }
+    .ats .main, .ats .side { padding: 4mm 14mm; background: none; border: 0; }
+    .ats .head { border-bottom: 1.5px solid var(--ink); }
+    .ats .headline, .ats .date, .ats .skill-group h3, .ats .wins strong { color: var(--ink); }
+    .ats h2 { border-bottom-color: var(--ink); }
+    .ats .skill-group { margin-bottom: 3px; }
+    .ats .skill-group h3 { display: inline; font-size: inherit; }
+    .ats .skill-group h3::after { content: ": "; }
+    .ats .skill-group p { display: inline; font-size: inherit; }
+    .ats .side .entry h3, .ats .side .org, .ats .side .date { display: inline; font-size: inherit; }
+    .ats .side .org::before, .ats .side .date::before { content: " – "; }
+    .ats .side ul { columns: 2; column-gap: 24px; font-size: inherit; }
+
+    /* ---------- print / PDF ---------- */
+    @page { size: A4; margin: 9mm 0; }
+
+    @media print {
+      body { background: #fff; }
+      .toolbar { display: none !important; }
+      .page { width: 210mm; max-width: none; margin: 0; box-shadow: none; }
+      .head { padding-top: 4mm; }
+      .main, .side { padding-bottom: 2mm; }
+      h2 { break-after: avoid; page-break-after: avoid; }
+
+      /* plain ATS PDF: tighter so it stays on 2 pages */
+      .ats body, html.ats body { font-size: 9.6pt; line-height: 1.34; }
+      .ats .main, .ats .side { padding-top: 2mm; padding-bottom: 0; }
+      .ats section { margin-bottom: 9px; }
+      .ats .entry { margin-bottom: 6px; }
+    }
+
+    /* ---------- phones ---------- */
+    @media (max-width: 700px) {
+      .cols { display: block; }
+      .head, .main, .side { padding-left: 18px; padding-right: 18px; }
+      .side { border-left: 0; border-top: 1px solid #e2e8f0; }
+      h1 { font-size: 20pt; }
+      .entry-head { flex-direction: column; gap: 0; }
+      .toolbar { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="toolbar" aria-label="Resume actions">
+    <a href="index.html">&larr; Back to portfolio</a>
+    <div class="actions">
+      <button type="button" onclick="window.print()">Print</button>
+      <a href="assets/resume/Aliza-Javed-AI-Engineer-Resume-ATS.pdf" download>ATS plain version</a>
+      <a class="primary" href="assets/resume/Aliza-Javed-AI-Engineer-Resume.pdf" download>Download PDF</a>
+    </div>
+  </nav>
+
+  <article class="page">
+    <header class="head">
+      <h1>Aliza Javed</h1>
+      <p class="headline">AI Engineer | Python Developer | LLMs, RAG, AI Agents (MCP), Deep Learning</p>
+      <p class="contact">
+        <span>Islamabad, Pakistan (UTC+5)</span><span class="sep">|</span>
+        <span><a href="tel:+923296264121">+92 329 626 4121</a></span><span class="sep">|</span>
+        <span><a href="mailto:alizajaved62642@gmail.com">alizajaved62642@gmail.com</a></span><span class="sep">|</span>
+        <span><a href="https://www.linkedin.com/in/aliza-javed/">linkedin.com/in/aliza-javed</a></span><span class="sep">|</span>
+        <span><a href="https://github.com/aliza-javed">github.com/aliza-javed</a></span>
+      </p>
+    </header>
+
+    <div class="cols">
+      <!-- ================= MAIN COLUMN ================= -->
+      <main class="main">
+        <section>
+          <h2>Professional Summary</h2>
+          <p>
+            AI Engineer and Python Developer with 3+ years of experience building AI-powered solutions, from data
+            processing to deployed models. Builds LLM applications with LLM APIs (OpenAI API, Anthropic API), RAG
+            pipelines, tool-using AI agents connected through the Model Context Protocol (MCP), and
+            deep learning models for NLP and computer vision. Ships production Python services with FastAPI, Django and
+            REST APIs. Strong problem-solving and communication skills, proven by training 200+ students and
+            collaborating with cross-functional, international teams.
+          </p>
+        </section>
+
+        <section>
+          <h2>Professional Experience</h2>
+
+          <div class="entry">
+            <div class="entry-head"><h3>AI Engineer</h3><span class="date">2026 – Present</span></div>
+            <p class="org">ClaimCare – Islamabad, Pakistan</p>
+            <ul>
+              <li>Build AI-powered solutions in Python, including LLM applications and RAG pipelines.</li>
+              <li>Develop AI agents that use LLM APIs and the Model Context Protocol (MCP) to connect models to external tools and data.</li>
+              <li>Fine-tune deep learning models, build data processing pipelines, deploy models and monitor performance.</li>
+              <li>Collaborate with cross-functional teams; write clean, documented code for NLP, computer vision and automation.</li>
+            </ul>
+          </div>
+
+          <div class="entry">
+            <div class="entry-head"><h3>Python Instructor</h3><span class="date">Jul 2025 – Oct 2025</span></div>
+            <p class="org">Hira Science College (PGC) – Pakistan</p>
+            <ul>
+              <li>Taught Python programming and core AI concepts to undergraduate students.</li>
+              <li>Designed the curriculum, ran lab sessions and supervised student mini-projects.</li>
+            </ul>
+          </div>
+
+          <div class="entry">
+            <div class="entry-head"><h3>Data Analyst Intern</h3><span class="date">Jun 2024 – Present</span></div>
+            <p class="org">Great Learning / Coursera – Remote</p>
+            <ul>
+              <li>Analyzed 50,000+ records using Python, SQL and Excel.</li>
+              <li>Improved reporting efficiency by 35% by building Power BI dashboards.</li>
+            </ul>
+          </div>
+
+          <div class="entry">
+            <div class="entry-head"><h3>Project Management Assistant (Freelance)</h3><span class="date">Mar 2023 – Present</span></div>
+            <p class="org">Client based in the United Kingdom – Remote</p>
+            <ul>
+              <li>Coordinated 5+ international projects across time zones.</li>
+              <li>Improved team productivity by introducing Agile and Scrum practices.</li>
+            </ul>
+          </div>
+
+          <div class="entry">
+            <div class="entry-head"><h3>QA Tester</h3><span class="date">Nov 2022 – Jan 2023</span></div>
+            <p class="org">Millionaire Tech – Lahore, Pakistan</p>
+            <ul>
+              <li>Automated testing with Selenium, increasing test coverage by 40%.</li>
+              <li>Reduced post-release defects by 25%.</li>
+            </ul>
+          </div>
+
+          <div class="entry">
+            <div class="entry-head"><h3>AI Trainer and Instructor</h3><span class="date">Jun 2022 – May 2024</span></div>
+            <p class="org">AI Cadmey – Remote</p>
+            <ul>
+              <li>Delivered 100+ Python and AI sessions to 200+ students.</li>
+              <li>Increased course completion rates by 40%.</li>
+            </ul>
+          </div>
+
+          <div class="entry">
+            <div class="entry-head"><h3>Web Developer</h3><span class="date">May 2022 – Nov 2023</span></div>
+            <p class="org">Enigmatix – Bahawalpur, Pakistan</p>
+            <ul>
+              <li>Developed and deployed 4 Django web applications.</li>
+              <li>Reduced errors by 20% and improved scalability and user experience.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section>
+          <h2>Projects</h2>
+
+          <div class="entry">
+            <h3>LLM Customer Support Assistant (RAG) <span class="tech">| Python, Transformers, RAG</span></h3>
+            <ul><li>Built a RAG-based support assistant with transformer models; cut manual response workload by 60% in testing.</li></ul>
+          </div>
+
+          <div class="entry">
+            <h3>Real-Time Object Detection System <span class="tech">| YOLOv8, OpenCV, Python</span></h3>
+            <ul><li>Detects objects from live webcam input with an average latency of 35 ms per frame.</li></ul>
+          </div>
+
+          <div class="entry">
+            <h3>AI-Powered Resume Analyzer <span class="tech">| Python, spaCy, NLP</span></h3>
+            <ul><li>NLP model that scores role fit and extracts skills with 85% classification accuracy.</li></ul>
+          </div>
+
+          <div class="entry">
+            <h3>Stock Price Trend Predictor <span class="tech">| Python, LSTM, Matplotlib</span></h3>
+            <ul><li>Deep learning (LSTM) forecasting model with 92% trend prediction accuracy.</li></ul>
+          </div>
+
+          <div class="entry">
+            <h3>Recommendation Engine (Final Year Project) <span class="tech">| Python, Pandas, scikit-learn</span></h3>
+            <ul><li>Machine learning recommender that improved prediction accuracy by 22%.</li></ul>
+          </div>
+
+          <div class="entry">
+            <h3>Retail Analytics Capstone <span class="tech">| Python, SQL, Power BI</span></h3>
+            <ul><li>ETL data processing pipelines and dashboards that improved reporting accuracy by 30%.</li></ul>
+          </div>
+        </section>
+
+        <section class="wins">
+          <h2>Key Achievements</h2>
+          <ul>
+            <li><strong>60%</strong> less manual support work with an LLM + RAG assistant</li>
+            <li><strong>200+</strong> students trained in Python and AI</li>
+            <li><strong>35 ms</strong> per frame real-time object detection</li>
+            <li><strong>40%</strong> higher course completion rates</li>
+            <li><strong>92%</strong> trend accuracy with a deep learning (LSTM) model</li>
+            <li><strong>5+</strong> international projects coordinated across time zones</li>
+          </ul>
+        </section>
+      </main>
+
+      <!-- ================= SIDEBAR ================= -->
+      <aside class="side">
+        <section>
+          <h2>Technical Skills</h2>
+
+          <div class="skill-group">
+            <h3>Programming Languages</h3>
+            <p>Python (primary), TypeScript, JavaScript, SQL, Bash, R, C++, Java, HTML, CSS</p>
+          </div>
+
+          <div class="skill-group">
+            <h3>Generative AI &amp; LLMs</h3>
+            <p>LLM APIs (OpenAI API, Anthropic API), RAG Pipelines, AI Agents, Model Context Protocol (MCP), Prompt Engineering, LangChain, LlamaIndex, Hugging Face</p>
+          </div>
+
+          <div class="skill-group">
+            <h3>Machine Learning &amp; Deep Learning</h3>
+            <p>PyTorch, TensorFlow, scikit-learn, Fine-Tuning, NLP (spaCy), Computer Vision (OpenCV, YOLOv8), Predictive Modeling</p>
+          </div>
+
+          <div class="skill-group">
+            <h3>Data Processing &amp; Analytics</h3>
+            <p>Pandas, NumPy, Feature Engineering, Matplotlib, Power BI, Excel</p>
+          </div>
+
+          <div class="skill-group">
+            <h3>Backend &amp; Web</h3>
+            <p>FastAPI, Flask, Django, REST APIs, Node.js, React, Next.js</p>
+          </div>
+
+          <div class="skill-group">
+            <h3>Tools &amp; DevOps</h3>
+            <p>Docker, Git, GitHub, Linux, Jupyter, Selenium</p>
+          </div>
+
+          <div class="skill-group">
+            <h3>Soft Skills</h3>
+            <p>Problem-Solving, Communication, Cross-Functional Collaboration, Documentation, Writing Clean Code, Mentoring</p>
+          </div>
+        </section>
+
+        <section>
+          <h2>Education</h2>
+          <div class="entry">
+            <h3>Bachelor in Artificial Intelligence</h3>
+            <p class="org">The Islamia University of Bahawalpur, Pakistan</p>
+            <p class="date">Nov 2021 – May 2025</p>
+          </div>
+          <div class="entry">
+            <h3>Intermediate in Computer Science (ICS)</h3>
+            <p class="org">Punjab College of Commerce and Computer Science, Haroonabad, Pakistan</p>
+            <p class="date">Jan 2019 – Dec 2021</p>
+          </div>
+        </section>
+
+        <section>
+          <h2>Certifications</h2>
+          <ul>
+            <li>Certified Python and AI Teacher – AI Cadmey</li>
+            <li>Machine Learning – AI Cadmey (2022)</li>
+            <li>Python Development – Enigmatix (2023)</li>
+            <li>QA Automation – Millionaire Tech (2023)</li>
+            <li>Data Analytics and Visualization – Great Learning / Coursera (2024)</li>
+            <li>Website Development – Google Developer Student Club (2024)</li>
+            <li>Python for Everyone – IBM (Coursera)</li>
+            <li>Python Programming – W3Schools</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>Languages</h2>
+          <p>English, Urdu, Punjabi</p>
+        </section>
+      </aside>
+    </div>
+  </article>
+</body>
+</html>

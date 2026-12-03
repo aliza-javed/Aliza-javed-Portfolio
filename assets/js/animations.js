@@ -117,10 +117,10 @@
 
     const phrases = [
       el.textContent.trim(),
-      'LLM & RAG Builder',
-      'AI Agents with MCP',
-      'Computer Vision Developer',
-      'Python & AI Mentor',
+      'LLM Applications',
+      'RAG Pipelines',
+      'AI Agents & MCP',
+      'Computer Vision',
     ];
 
     el.setAttribute('aria-label', phrases.join(', '));
@@ -181,8 +181,7 @@
   function setupReveals() {
     mark('.section-title', 'up');
     mark('.ab-visual', 'left');
-    mark('.ab-text > .ab-eyebrow, .ab-text > .ab-heading, .ab-text > p, .ab-info, .ab-actions', 'up', 0.1);
-    mark('.ab-card', 'pop', 0.1);
+    mark('.ab-text > p, .ab-info, .ab-actions', 'up', 0.1);
     mark('.timeline-item', (el, i) => (i % 2 === 0 ? 'left' : 'right'));
     mark('.project-card', 'up', 0.12, '.projects-grid');
     document.querySelectorAll('.project-card').forEach((el, i) => el.style.setProperty('--d', (i % 3) * 0.12 + 's'));

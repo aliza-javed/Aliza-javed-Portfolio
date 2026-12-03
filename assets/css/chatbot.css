@@ -492,3 +492,9 @@ body.twin-open .twin-panel {
   box-shadow: -20px 0 60px -20px rgba(0, 0, 0, 0.35);
   transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s, box-shadow 0.3s;
 }
+
+/* real photo: keep the face centred in round avatars */
+.twin-launcher img,
+.twin-avatar,
+.twin-top-id img,
+.twin-msg img.av { object-position: 50% 24%; }

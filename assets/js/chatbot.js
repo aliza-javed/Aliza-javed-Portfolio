@@ -6,7 +6,7 @@
 (function () {
   'use strict';
 
-  const AVATAR = 'assets/images/my-avatar.png';
+  const AVATAR = 'assets/images/aliza-photo.jpg';
   const EMAIL = 'alizajaved62642@gmail.com';
   const LINKEDIN = 'https://www.linkedin.com/in/aliza-javed/';
   const GITHUB = 'https://github.com/aliza-javed';
@@ -31,7 +31,7 @@
     'NLP', 'Computer vision', 'Python', 'TypeScript', 'JavaScript', 'SQL', 'LangChain', 'LlamaIndex',
     'OpenAI & Claude APIs', 'PyTorch', 'TensorFlow', 'Hugging Face', 'scikit-learn', 'OpenCV', 'YOLOv8',
     'Pandas', 'NumPy', 'FastAPI', 'Django', 'Node.js', 'React', 'Next.js', 'REST APIs',
-    'Pinecone', 'ChromaDB', 'FAISS', 'PostgreSQL', 'MongoDB', 'Docker', 'Git', 'Power BI', 'Selenium'];
+    'Docker', 'Git', 'Power BI', 'Selenium'];
 
   const JOBS = [
     ['AI Engineer — ClaimCare, Islamabad', '2026 – present'],
@@ -61,6 +61,12 @@
     `<a href="${LINKEDIN}" target="_blank" rel="noopener"><i class="fab fa-linkedin"></i> LinkedIn</a>` +
     `<a href="${GITHUB}" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a>` +
     `<a href="tel:+923296264121"><i class="fas fa-phone"></i> Call</a>` +
+    '</div>';
+
+  const resumeLinks = () =>
+    '<div class="twin-links">' +
+    '<a href="assets/resume/Aliza-Javed-AI-Engineer-Resume.pdf" download><i class="fas fa-download"></i> Download CV (PDF)</a>' +
+    '<a href="resume.html"><i class="fas fa-file-lines"></i> View resume</a>' +
     '</div>';
 
   /* ---------- Knowledge base (first person) ---------- */
@@ -106,7 +112,13 @@
       id: 'experience',
       k: 'experience years career history jobs worked tajurba previous resume cv',
       text: "I have 3+ years of experience across AI, data, web development and teaching:",
-      html: () => cards(JOBS.map((j) => [j[0], j[1]])),
+      html: () => cards(JOBS.map((j) => [j[0], j[1]])) + resumeLinks(),
+    },
+    {
+      id: 'resume',
+      k: 'resume cv download pdf curriculum vitae biodata ats',
+      text: "Sure! You can view my resume online or download it as a PDF:",
+      html: resumeLinks,
     },
     {
       id: 'languages-code',
@@ -116,8 +128,8 @@
     },
     {
       id: 'llmstack',
-      k: 'langchain llamaindex openai claude api apis vector database pinecone chroma chromadb faiss embeddings fastapi',
-      text: "For LLM apps I work with LangChain and LlamaIndex, the OpenAI and Claude APIs, and vector databases like Pinecone, ChromaDB and FAISS for RAG. I usually serve models and agents through FastAPI and ship them with Docker.",
+      k: 'langchain llamaindex openai claude anthropic api apis fastapi flask',
+      text: "For LLM apps I work with LangChain and LlamaIndex and the OpenAI and Claude APIs. For backends I use FastAPI, Flask and Django.",
     },
     {
       id: 'teaching',
@@ -138,7 +150,7 @@
     {
       id: 'available',
       k: 'available availability opportunities hire hiring freelance open job opportunity collaborate collaboration',
-      text: "I'm currently working full-time as an AI Engineer at ClaimCare, but I'm always happy to talk about interesting AI projects, collaborations or mentoring. The best way to reach me is by email.",
+      text: "I currently work as an AI Engineer at ClaimCare. The best way to reach me is by email.",
       html: contactLinks,
     },
     {
