@@ -1,0 +1,320 @@
+/* =========================================================
+   Navy + Electric Blue theme
+   Loaded last on every page. It is the "dark" theme (body.dark-theme),
+   which is now the default; the moon/sun toggle still switches to light.
+   ========================================================= */
+
+/* ---------- 1. Global tokens (raw palette) ---------- */
+:root {
+  --navy-950: #07111f;
+  --navy-900: #0b182b;   /* Deep Blue: page background */
+  --navy-800: #12293b;   /* Dark Blue: cards / sections */
+  --navy-700: #1a3550;   /* borders, raised surfaces */
+  --navy-600: #24466a;
+
+  --blue-600: #2563eb;
+  --blue-500: #3b82f6;   /* Electric Blue: primary */
+  --blue-400: #60a5fa;
+  --sky-400: #38bdf8;    /* accent */
+
+  --white-soft: #f8fafc; /* Soft White: text */
+  --slate-300: #cbd5e1;
+  --slate-400: #94a3b8;  /* Slate Gray: secondary text */
+
+  --font-heading: 'Montserrat', 'Segoe UI', sans-serif;
+  --font-body: 'Inter', 'Segoe UI', sans-serif;
+}
+
+/* ---------- 2. Semantic tokens for the navy theme ---------- */
+body.dark-theme {
+  --color-bg: var(--navy-900);
+  --color-bg-deep: var(--navy-950);
+  --color-surface: var(--navy-800);
+  --color-border: var(--navy-700);
+  --color-text: var(--white-soft);
+  --color-text-muted: var(--slate-400);
+  --color-primary: var(--blue-500);
+  --color-primary-strong: var(--blue-600);
+  --color-primary-soft: rgba(59, 130, 246, 0.14);
+  --color-accent: var(--sky-400);
+  --gradient-brand: linear-gradient(135deg, var(--blue-600), var(--blue-500) 55%, var(--sky-400));
+
+  /* map existing site variables onto the tokens */
+  --primary: var(--color-primary);
+  --accent: var(--color-accent);
+  --light: var(--color-bg);
+  --dark: var(--color-text);
+  --secondary: var(--color-text);
+  --gray: var(--color-text-muted);
+  --light-gray: var(--color-border);
+  --surface: var(--color-surface);
+  --surface-border: var(--color-border);
+  --bg-base: var(--color-bg);
+  --bg-grid: rgba(96, 165, 250, 0.05);
+  --bg-b1: rgba(37, 99, 235, 0.28);
+  --bg-b2: rgba(56, 189, 248, 0.12);
+  --bg-b3: rgba(59, 130, 246, 0.14);
+  --ab-card: rgba(18, 41, 59, 0.82);
+  --ab-border: var(--color-border);
+  --ab-text: var(--color-text);
+  --ab-muted: var(--color-text-muted);
+  --grad: linear-gradient(90deg, var(--blue-600), var(--blue-500), var(--sky-400), var(--blue-600));
+  --shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 18px 40px -12px rgba(0, 0, 0, 0.6);
+
+  /* chatbot */
+  --tw-bg: var(--navy-900);
+  --tw-soft: var(--navy-800);
+  --tw-soft-hover: var(--navy-700);
+  --tw-border: var(--navy-700);
+  --tw-text: var(--white-soft);
+  --tw-muted: var(--slate-400);
+  --tw-accent: var(--blue-500);
+  --tw-accent-2: var(--sky-400);
+  --tw-me: var(--blue-500);
+
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+}
+
+/* ---------- 3. Page background ---------- */
+body.dark-theme::before {
+  background:
+    radial-gradient(40% 35% at 85% 8%, rgba(59, 130, 246, 0.22), transparent 70%),
+    radial-gradient(35% 30% at 10% 40%, rgba(37, 99, 235, 0.16), transparent 70%),
+    radial-gradient(40% 35% at 80% 80%, rgba(56, 189, 248, 0.1), transparent 70%);
+}
+
+/* ---------- 4. Navbar ---------- */
+body.dark-theme .navbar {
+  background: rgba(11, 24, 43, 0.82);
+  box-shadow: 0 1px 0 rgba(26, 53, 80, 0.9);
+}
+body.dark-theme .navbar.scrolled { box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.6); }
+body.dark-theme .logo-text {
+  background-image: linear-gradient(90deg, var(--white-soft), var(--blue-400), var(--sky-400), var(--white-soft));
+}
+body.dark-theme .nav-link { color: var(--slate-300); }
+body.dark-theme .nav-link:hover,
+body.dark-theme .nav-link.active { color: var(--white-soft); }
+body.dark-theme .nav-link.nav-resume {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #fff;
+}
+body.dark-theme .nav-link.nav-resume:hover { background: var(--blue-400); border-color: var(--blue-400); }
+body.dark-theme .theme-toggle { color: var(--slate-300); }
+body.dark-theme .hamburger { color: var(--white-soft); }
+@media (max-width: 768px) {
+  body.dark-theme .nav-menu { background: var(--navy-900); border-bottom: 1px solid var(--navy-700); }
+}
+
+/* ---------- 5. Hero ---------- */
+body.dark-theme .hero {
+  background:
+    radial-gradient(55% 70% at 78% 45%, rgba(59, 130, 246, 0.32), transparent 70%),
+    radial-gradient(40% 50% at 10% 90%, rgba(37, 99, 235, 0.18), transparent 70%),
+    linear-gradient(180deg, var(--navy-950), var(--navy-900));
+  animation: none;
+  border-bottom: 1px solid var(--navy-700);
+}
+body.dark-theme .blob-1 { background: var(--blue-600); opacity: 0.3; }
+body.dark-theme .blob-2 { background: var(--sky-400); opacity: 0.18; }
+body.dark-theme .hero .highlight {
+  background: linear-gradient(90deg, var(--blue-400), var(--sky-400), var(--blue-500), var(--blue-400));
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+body.dark-theme .highlight::after { background: rgba(59, 130, 246, 0.25); }
+body.dark-theme .hero-description,
+body.dark-theme .hero-location { color: var(--slate-300); opacity: 1; }
+body.dark-theme .typed-caret { background: var(--sky-400); }
+body.dark-theme .btn-primary { background: var(--color-primary); color: #fff; }
+body.dark-theme .btn-primary:hover { background: var(--blue-400); box-shadow: 0 14px 30px -12px rgba(59, 130, 246, 0.7); }
+body.dark-theme .btn-secondary { border-color: var(--navy-600); color: var(--white-soft); }
+body.dark-theme .btn-secondary:hover { background: var(--navy-800); border-color: var(--blue-500); color: #fff; }
+body.dark-theme .stat-number { color: var(--white-soft); }
+body.dark-theme .stat-text { color: var(--slate-400); opacity: 1; }
+body.dark-theme .profile-img-wrapper {
+  background: var(--gradient-brand);
+  box-shadow: 0 0 60px -10px rgba(59, 130, 246, 0.6);
+}
+body.dark-theme .profile-img-wrapper::before {
+  background: conic-gradient(from 0deg, var(--blue-600), var(--sky-400), var(--blue-400), var(--blue-600));
+}
+body.dark-theme .profile-img { border-color: var(--navy-900); }
+body.dark-theme .profile-icon { background: var(--color-primary); border-color: var(--navy-900); }
+body.dark-theme .floating-element {
+  background: var(--navy-800);
+  border: 1px solid var(--navy-700);
+  color: var(--blue-400);
+}
+body.dark-theme .floating-element.django { color: var(--sky-400); }
+body.dark-theme .scroll-indicator { border-color: rgba(203, 213, 225, 0.5); }
+body.dark-theme .scroll-indicator span { background: var(--sky-400); }
+
+/* tech strip */
+body.dark-theme .tech-marquee { background: var(--navy-950); border-bottom: 1px solid var(--navy-700); }
+body.dark-theme .marquee-track i { color: var(--blue-400); }
+
+/* ---------- 6. Section headings ---------- */
+body.dark-theme .section-title { color: var(--white-soft); }
+
+/* ---------- 7. Cards (one surface everywhere) ---------- */
+body.dark-theme .project-card,
+body.dark-theme .skill-category,
+body.dark-theme .education-item,
+body.dark-theme .certification-item,
+body.dark-theme .contact-item,
+body.dark-theme .contact-form,
+body.dark-theme .svc-card,
+body.dark-theme .detail {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  box-shadow: 0 10px 30px -18px rgba(0, 0, 0, 0.7);
+}
+body.dark-theme .project-card:hover,
+body.dark-theme .svc-card:hover,
+body.dark-theme .skill-category:hover {
+  border-color: rgba(59, 130, 246, 0.6);
+  box-shadow: 0 18px 40px -18px rgba(59, 130, 246, 0.45);
+}
+body.dark-theme .project-card::after {
+  background: radial-gradient(400px circle at var(--mx, 50%) var(--my, 50%), rgba(59, 130, 246, 0.14), transparent 45%);
+}
+
+/* icon tiles: one blue style, like the reference */
+body.dark-theme .project-icon,
+body.dark-theme .skill-category-title,
+body.dark-theme .contact-item i,
+body.dark-theme .certification-item i,
+body.dark-theme .education-institution { color: var(--blue-400); }
+
+body.dark-theme .svc-ic,
+body.dark-theme .svc-ic.c1, body.dark-theme .svc-ic.c2, body.dark-theme .svc-ic.c3,
+body.dark-theme .svc-ic.c4, body.dark-theme .svc-ic.c5, body.dark-theme .svc-ic.c6 {
+  background: var(--color-primary-soft);
+  border: 1px solid rgba(59, 130, 246, 0.35);
+  color: var(--blue-400);
+}
+
+/* chips */
+body.dark-theme .tag,
+body.dark-theme .skill-item {
+  background: var(--navy-700);
+  color: var(--slate-300);
+}
+body.dark-theme .tag:hover,
+body.dark-theme .skill-item:hover { background: var(--color-primary); color: #fff; }
+
+/* ---------- 8. About ---------- */
+body.dark-theme .ab-photo {
+  background: var(--gradient-brand);
+  box-shadow: 0 30px 70px -30px rgba(59, 130, 246, 0.7);
+}
+body.dark-theme .ab-photo::before {
+  background-image: radial-gradient(rgba(96, 165, 250, 0.35) 1.5px, transparent 1.5px);
+}
+body.dark-theme .ab-text > p { color: var(--slate-300); }
+body.dark-theme .ab-text > p strong { color: var(--white-soft); }
+body.dark-theme .ab-info i { color: var(--blue-400); }
+body.dark-theme .ab-btn-main,
+body.dark-theme .projects-more .ab-btn-main {
+  background: var(--color-primary);
+  box-shadow: 0 14px 30px -14px rgba(59, 130, 246, 0.8);
+}
+body.dark-theme .ab-btn-main:hover { background: var(--blue-400); }
+body.dark-theme .ab-btn-cv { color: var(--white-soft); border-color: var(--navy-600); }
+body.dark-theme .ab-btn-cv:hover { background: var(--navy-800); border-color: var(--blue-500); color: #fff; }
+body.dark-theme .social-link {
+  background: var(--navy-800);
+  border: 1px solid var(--navy-700);
+  color: var(--blue-400);
+}
+body.dark-theme .social-link:hover { background: var(--color-primary); color: #fff; }
+
+/* ---------- 9. Experience ---------- */
+body.dark-theme .timeline::before { background: var(--navy-700); }
+body.dark-theme .timeline-progress {
+  background: linear-gradient(180deg, var(--blue-500), var(--sky-400));
+  box-shadow: 0 0 14px rgba(59, 130, 246, 0.6);
+}
+body.dark-theme .timeline-date { background: var(--color-primary-soft); color: var(--blue-400); border: 1px solid rgba(59, 130, 246, 0.35); }
+body.dark-theme .timeline-item::before { background: var(--navy-900); border-color: var(--blue-500); }
+body.dark-theme .timeline-item:hover::before { background: var(--blue-500); }
+body.dark-theme .timeline-title { color: var(--white-soft); }
+body.dark-theme .timeline-item p { color: var(--slate-400); }
+body.dark-theme .timeline-place i { color: var(--blue-400); }
+
+/* ---------- 10. Services ---------- */
+body.dark-theme .svc-badge {
+  color: var(--blue-400);
+  border-color: rgba(59, 130, 246, 0.4);
+  background: var(--color-primary-soft);
+}
+body.dark-theme .svc-link { color: var(--blue-400); }
+body.dark-theme .step-ic { color: var(--blue-400); background: var(--color-primary-soft); border-color: rgba(59, 130, 246, 0.35); }
+body.dark-theme .step-num { background: linear-gradient(90deg, var(--blue-400), var(--sky-400)); -webkit-background-clip: text; background-clip: text; }
+body.dark-theme .svc-cta {
+  background:
+    radial-gradient(60% 140% at 85% 50%, rgba(56, 189, 248, 0.25), transparent 70%),
+    linear-gradient(135deg, var(--navy-800), #173a6b);
+  border: 1px solid var(--navy-700);
+}
+body.dark-theme .svc-cta-btn { background: var(--color-primary); color: #fff; }
+body.dark-theme .svc-cta-btn:hover { background: var(--blue-400); }
+
+/* project page filters */
+body.dark-theme .filter-btn { background: var(--navy-800); border-color: var(--navy-700); color: var(--slate-300); }
+body.dark-theme .filter-btn.is-active { background: var(--color-primary); border-color: var(--color-primary); color: #fff; }
+body.dark-theme .page-back { color: var(--slate-400); }
+body.dark-theme .page-back:hover { color: var(--blue-400); }
+
+/* ---------- 11. Contact ---------- */
+body.dark-theme .form-group input,
+body.dark-theme .form-group textarea {
+  background: var(--navy-900);
+  border-color: var(--navy-700);
+  color: var(--white-soft);
+}
+body.dark-theme .form-group input:focus,
+body.dark-theme .form-group textarea:focus {
+  border-color: var(--blue-500);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+body.dark-theme .contact-form .btn-primary { background: var(--color-primary); color: #fff; }
+body.dark-theme .local-time { color: var(--blue-400) !important; }
+body.dark-theme .contact-item h3 { color: var(--white-soft); }
+
+/* ---------- 12. Footer ---------- */
+body.dark-theme .footer { background: var(--navy-950); border-top: 1px solid var(--navy-700); }
+body.dark-theme .footer::before { background: linear-gradient(90deg, transparent, var(--blue-500), transparent); animation: none; }
+body.dark-theme .footer-links a:hover { color: var(--blue-400); }
+
+/* ---------- 13. Small parts ---------- */
+body.dark-theme #scroll-progress { background: linear-gradient(90deg, var(--blue-600), var(--sky-400)); }
+body.dark-theme #back-to-top { background: var(--navy-800); color: var(--blue-400); }
+body.dark-theme #back-to-top circle { stroke: var(--blue-500); }
+body.dark-theme .cursor-ring { border-color: rgba(59, 130, 246, 0.7); }
+body.dark-theme .cursor-dot { background: var(--blue-400); }
+body.dark-theme body.cursor-hover .cursor-ring,
+body.dark-theme.cursor-hover .cursor-ring { background: rgba(59, 130, 246, 0.12); }
+body.dark-theme .tooltip { background: var(--white-soft); color: var(--navy-900); }
+body.dark-theme ::selection { background: rgba(59, 130, 246, 0.45); color: #fff; }
+
+/* preloader in navy */
+body.dark-theme #preloader { background: radial-gradient(circle at 50% 45%, var(--navy-800), var(--navy-950)); }
+body.dark-theme .loader-ring::before { border-top-color: var(--blue-500); border-right-color: var(--sky-400); border-color: rgba(59, 130, 246, 0.15); border-top-color: var(--blue-500); border-right-color: var(--sky-400); }
+body.dark-theme .loader-ring::after { border-bottom-color: var(--blue-400); }
+
+/* chatbot launcher */
+body.dark-theme .twin-launcher {
+  background: var(--color-primary);
+  box-shadow: 0 14px 30px -10px rgba(59, 130, 246, 0.7);
+}
+body.dark-theme .twin-form button { background: var(--color-primary); }
+
+/* headings use Montserrat everywhere */
+h1, h2, h3, h4 { font-family: var(--font-heading); }

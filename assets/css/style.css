@@ -33,7 +33,7 @@ body {
 }
 
 h1, h2, h3, h4 {
-  font-family: 'Poppins', sans-serif;
+  font-family: 'Montserrat', sans-serif;
   font-weight: 600;
 }
 
@@ -186,7 +186,7 @@ h1, h2, h3, h4 {
 .hero-title {
   font-size: 3.5rem;
   margin-bottom: 1rem;
-  font-family: 'Poppins', sans-serif;
+  font-family: 'Montserrat', sans-serif;
   font-weight: 700;
 }
 
@@ -235,7 +235,7 @@ h1, h2, h3, h4 {
   font-weight: 500;
   transition: var(--transition);
   display: inline-block;
-  font-family: 'Poppins', sans-serif;
+  font-family: 'Montserrat', sans-serif;
 }
 
 .btn-primary {
@@ -1439,4 +1439,27 @@ body.dark-theme .filter-btn.is-active { background: var(--primary); border-color
 
 @media (max-width: 576px) {
   .page-top { padding-top: 110px; }
+}
+
+/* navbar has 8 items now: keep it on one line on mid-size screens */
+@media (min-width: 769px) and (max-width: 1100px) {
+  .nav-menu { gap: 0.95rem; }
+  .nav-link { font-size: 0.9rem; }
+  .nav-link.nav-resume { padding: 0.35rem 0.75rem; }
+}
+
+/* back link on its own line; enough space under the fixed navbar on every screen */
+.page-back { display: flex; width: fit-content; }
+.section.page-top { padding-top: 130px; }
+@media (max-width: 576px) { .section.page-top { padding-top: 105px; } }
+
+/* hero: three buttons fit on one line on desktop */
+@media (min-width: 993px) {
+  .hero-buttons { gap: 0.75rem; }
+  .hero-buttons .btn { padding: 12px 24px; }
+}
+
+/* skills: balanced 2 x 2 grid on wide screens */
+@media (min-width: 900px) {
+  .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

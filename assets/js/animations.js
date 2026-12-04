@@ -192,6 +192,9 @@
     mark('.certification-item', 'up', 0.08);
     mark('.contact-item', 'left', 0.1);
     mark('.contact-form', 'right', 0.2);
+    mark('.svc-card', 'up', 0.1);
+    mark('.step', 'up', 0.08);
+    mark('.svc-cta', 'zoom');
     mark('.footer-content', 'up');
 
     const items = document.querySelectorAll('[data-reveal]');

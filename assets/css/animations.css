@@ -69,7 +69,7 @@
 }
 
 .loader-initials {
-  font-family: 'Poppins', sans-serif;
+  font-family: 'Montserrat', sans-serif;
   font-weight: 700;
   font-size: 2rem;
   color: #fff;
@@ -80,7 +80,7 @@
 .loader-name {
   display: flex;
   gap: 2px;
-  font-family: 'Poppins', sans-serif;
+  font-family: 'Montserrat', sans-serif;
   color: #fff;
   font-size: 1rem;
   letter-spacing: 3px;
@@ -449,7 +449,7 @@ button.btn { border: none; }
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
-  font-family: 'Poppins', sans-serif;
+  font-family: 'Montserrat', sans-serif;
   font-weight: 500;
   font-size: 1.05rem;
   white-space: nowrap;

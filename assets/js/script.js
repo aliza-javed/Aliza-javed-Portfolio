@@ -13,6 +13,13 @@ hamburger.addEventListener('click', () => {
   hamburger.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
 });
 
+// Pre-fill the contact subject when coming from a "Get This Service" link (index.html?service=...)
+(function prefillService() {
+  const service = new URLSearchParams(window.location.search).get('service');
+  const subject = document.getElementById('subject');
+  if (service && subject && !subject.value) subject.value = 'Enquiry: ' + service.slice(0, 80);
+})();
+
 // Footer year
 const yearEl = document.getElementById('year');
 if (yearEl) yearEl.textContent = new Date().getFullYear();
@@ -97,8 +104,8 @@ themeToggle.addEventListener('keydown', (e) => {
 (function initTheme() {
   let saved = null;
   try { saved = localStorage.getItem('theme'); } catch (e) {}
-  const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-  applyTheme(saved ? saved === 'dark' : systemDark);
+  // Navy (dark) is the default look; visitors can switch to light with the toggle
+  applyTheme(saved ? saved === 'dark' : true);
 })();
 
 // Form Submission

@@ -148,6 +148,13 @@
       html: () => chips(['Certified Python & AI Teacher — AI Cadmey', 'Machine Learning — AI Cadmey', 'Data Analytics — Great Learning', 'Python Development — Enigmatix', 'QA Automation — Millionaire Tech', 'Website Development — Google DSC', 'Python for Everyone — IBM']),
     },
     {
+      id: 'services',
+      k: 'services service offer offering build hire work together freelance project help kya bana sakti',
+      text: "Here's what I can build for you:",
+      html: () => chips(['AI Agents & MCP', 'RAG Systems & Chatbots', 'Computer Vision', 'Python Backends & APIs', 'Data Analytics & Dashboards', 'Python & AI Training'])
+        + '<div class="twin-links"><a href="services.html"><i class="fas fa-briefcase"></i> See all services</a></div>',
+    },
+    {
       id: 'available',
       k: 'available availability opportunities hire hiring freelance open job opportunity collaborate collaboration',
       text: "I currently work as an AI Engineer at ClaimCare. The best way to reach me is by email.",
